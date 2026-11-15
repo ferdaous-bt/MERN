@@ -38,3 +38,17 @@ Le serveur est disponible sur `http://localhost:3000`.
 - `DELETE /api/articles/:id`
 
 Le projet vérifie aussi les emails dupliqués, les identifiants MongoDB incorrects et la suppression d'un auteur qui possède déjà un article.
+
+## Séance 5 — Interface React
+
+Le dossier `client/` intègre le compteur de la séance 5 : pas d’incrémentation, historique des actions, sauvegarde dans le navigateur et chronomètre avec pause et nettoyage du timer.
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Les trois bonus sont intégrés : limites entre -50 et +50, sauvegarde de l’historique et contrôle avec les flèches du clavier.
+
+Le compte rendu se trouve dans [docs/seance5/Compte_rendu_S5.pdf](docs/seance5/Compte_rendu_S5.pdf).
