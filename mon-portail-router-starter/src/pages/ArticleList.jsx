@@ -1,13 +1,25 @@
+import api from '../services/api';
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-// TODO Volet 2 - Etape 2 : Creer manuellement le fichier src/services/api.js puis l'importer ici :
-// import api from '../services/api';
 
 export default function ArticleList() {
-  // TODO Volet 2 - Etape 3A : Declarer les 3 etats [articles, setArticles], [loading, setLoading], [error, setError]
   const [articles, setArticles] = useState([]);
 
-  // TODO Volet 2 - Etape 3B : Appeler api.get('/articles') dans useEffect(() => { ... }, [])
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [categorie, setCategorie] = useState('Tous');
+  useEffect(() => {
+    const controller = new AbortController();
+    api.get('/articles', { signal: controller.signal })
+      .then(response => setArticles(response.data))
+      .catch(() => { if (!controller.signal.aborted) setError('Catalogue indisponible.'); })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
+  }, []);
+  if (loading) return <p>Chargement du catalogue…</p>;
+  if (error) return <p role="alert">{error}</p>;
+  const selection = articles.filter(article => categorie === 'Tous' || article.categorie === categorie);
 
   return (
     <div>
@@ -16,8 +28,14 @@ export default function ArticleList() {
         <Link to="/nouveau" className="btn-primary">+ Nouvel Article</Link>
       </div>
 
+      <div className="filters">
+        {['Tous', 'Architecture', 'Front-End', 'Back-End', 'Cybersecurite'].map(nom => (
+          <button key={nom} aria-pressed={categorie === nom} onClick={() => setCategorie(nom)}>{nom}</button>
+        ))}
+      </div>
+      {selection.length === 0 && <p>Aucun article dans cette catégorie.</p>}
       <div className="card-grid">
-        {articles.map((article) => (
+        {selection.map((article) => (
           <div key={article.id} className="card">
             <div>
               <span className="badge">{article.categorie}</span>

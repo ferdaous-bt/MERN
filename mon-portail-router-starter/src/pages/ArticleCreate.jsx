@@ -1,13 +1,14 @@
+import api from '../services/api';
+import { useNavigate } from 'react-router-dom';
 import React, { useState } from 'react';
-// TODO Volet 1 & 2 - Etape 4B : Importer { useNavigate } depuis 'react-router-dom' et api depuis '../services/api'
 
 export default function ArticleCreate() {
+  const navigate = useNavigate();
   const [titre, setTitre] = useState('');
   const [categorie, setCategorie] = useState('Architecture');
   const [contenu, setContenu] = useState('');
   const [erreur, setErreur] = useState('');
 
-  // TODO 1 : Initialiser const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -15,8 +16,12 @@ export default function ArticleCreate() {
       setErreur('Veuillez remplir le titre et le contenu.');
       return;
     }
-    // TODO 2 : Envoyer await api.post('/articles', { titre, categorie, contenu })
-    // puis rediriger vers '/articles' avec navigate('/articles')
+    try {
+      await api.post('/articles', { titre: titre.trim(), categorie, contenu: contenu.trim() });
+      navigate('/articles');
+    } catch {
+      setErreur("Impossible d’enregistrer cet article.");
+    }
   };
 
   return (

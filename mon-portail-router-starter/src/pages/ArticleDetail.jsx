@@ -1,18 +1,38 @@
+import api from '../services/api';
 import React, { useState, useEffect } from 'react';
-// TODO Volet 1 & 2 - Etape 4A : Importer { useParams, useNavigate, Link } depuis 'react-router-dom' et api depuis '../services/api'
-import { Link } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 
 export default function ArticleDetail() {
-  // TODO 1 : Extraire { id } avec useParams()
-  const id = 1;
+  const { id } = useParams();
+  const navigate = useNavigate();
   const [article, setArticle] = useState(null);
 
-  // TODO 2 : Charger l'article avec api.get('/articles/' + id) dans useEffect
 
+  const [error, setError] = useState('');
+  useEffect(() => {
+    const controller = new AbortController();
+    setArticle(null);
+    setError('');
+    api.get('/articles/' + id, { signal: controller.signal })
+      .then(response => setArticle(response.data))
+      .catch(err => {
+        if (!controller.signal.aborted) setError(err.response?.status === 404 ? 'Article introuvable.' : 'Serveur indisponible.');
+      });
+    return () => controller.abort();
+  }, [id]);
+  async function supprimer() {
+    try {
+      await api.delete('/articles/' + id);
+      navigate('/articles');
+    } catch {
+      setError('La suppression a échoué.');
+    }
+  }
+  if (error) return <p role="alert">{error} <Link to="/articles">Retour au catalogue</Link></p>;
   if (!article) {
     return (
       <div style={{ background: '#fef2f2', padding: '20px', borderRadius: '8px', color: '#b91c1c' }}>
-        <h3>Chargement ou article #{id} non charge...</h3>
+        <h3>Chargement de l’article…</h3>
         <Link to="/articles" style={{ color: '#2563eb', display: 'inline-block', marginTop: '10px' }}>&larr; Retour au catalogue</Link>
       </div>
     );
@@ -27,6 +47,7 @@ export default function ArticleDetail() {
       <div style={{ marginTop: '24px', paddingTop: '14px', borderTop: '1px solid #e2e8f0' }}>
         <Link to="/articles" style={{ color: '#2563eb', fontWeight: '600', textDecoration: 'none' }}>&larr; Retour a la liste</Link>
       </div>
+      <button className="delete" onClick={supprimer}>Supprimer</button>
     </article>
   );
 }
