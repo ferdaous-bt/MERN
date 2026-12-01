@@ -1,7 +1,10 @@
+import { useDispatch, useSelector } from 'react-redux';
+import { addItem, removeOne, clearCart } from '../redux/cartSlice';
 export default function Cart() {
-  // Étapes 4 et 6 : ces deux valeurs viendront du store Redux
-  const items = [];
-  const totalPrice = 0;
+
+  const dispatch = useDispatch();
+  const items = useSelector(state => state.cart.items);
+  const totalPrice = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   return (
     <section className="card">
@@ -12,15 +15,15 @@ export default function Cart() {
         <div key={item.id} className="ligne">
           <span>{item.name} <span className="prix">x {item.quantity}</span></span>
           <span>
-            {/* Étape 7 : ces boutons enverront des actions au store */}
-            <button>-</button>
-            <button>+</button>
+
+            <button onClick={() => dispatch(removeOne(item.id))}>-</button>
+            <button onClick={() => dispatch(addItem(item))}>+</button>
           </span>
         </div>
       ))}
 
       <p className="total">Total : {totalPrice} DT</p>
-      <button>Vider le panier</button>
+      <button onClick={() => dispatch(clearCart())}>Vider le panier</button>
     </section>
   );
 }
