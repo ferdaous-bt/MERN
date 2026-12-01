@@ -1,10 +1,11 @@
+import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { addItem, removeOne, clearCart } from '../redux/cartSlice';
+import { addItem, removeItem, clearCart, applyPromoCode } from '../redux/cartSlice';
 export default function Cart() {
 
   const dispatch = useDispatch();
-  const items = useSelector(state => state.cart.items);
-  const totalPrice = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const { items, totalPrice, discountPercent } = useSelector(state => state.cart);
+  const [code, setCode] = useState('');
 
   return (
     <section className="card">
@@ -16,13 +17,21 @@ export default function Cart() {
           <span>{item.name} <span className="prix">x {item.quantity}</span></span>
           <span>
 
-            <button onClick={() => dispatch(removeOne(item.id))}>-</button>
+            <button onClick={() => dispatch(removeItem(item.id))}>-</button>
             <button onClick={() => dispatch(addItem(item))}>+</button>
           </span>
         </div>
       ))}
 
       <p className="total">Total : {totalPrice} DT</p>
+      <form onSubmit={event => {
+        event.preventDefault();
+        dispatch(applyPromoCode(code));
+      }}>
+        <label>Code promo <input value={code} onChange={event => setCode(event.target.value)} /></label>
+        <button>Appliquer</button>
+      </form>
+      {discountPercent > 0 && <p className="remise">Après remise de 20 % : {totalPrice * 0.8} DT</p>}
       <button onClick={() => dispatch(clearCart())}>Vider le panier</button>
     </section>
   );

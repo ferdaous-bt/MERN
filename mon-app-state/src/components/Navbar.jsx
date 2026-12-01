@@ -1,11 +1,10 @@
 import { useSelector } from 'react-redux';
-import { useContext } from 'react';
-import { ThemeContext } from '../context/ThemeContext';
+import { useTheme } from '../context/ThemeContext';
 
 export default function Navbar() {
-  const { theme, toggleTheme } = useContext(ThemeContext);
+  const { theme, toggleTheme } = useTheme();
 
-  const totalCount = useSelector(state => state.cart.items.reduce((sum, item) => sum + item.quantity, 0));
+  const totalCount = useSelector(state => state.cart.totalCount);
 
   return (
     <nav className="navbar">
