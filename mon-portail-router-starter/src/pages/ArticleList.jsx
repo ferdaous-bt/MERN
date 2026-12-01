@@ -29,7 +29,7 @@ export default function ArticleList() {
       </div>
 
       <div className="filters">
-        {['Tous', 'Architecture', 'Front-End', 'Back-End', 'Cybersecurite'].map(nom => (
+        {['Tous', 'Architecture', 'Front-End', 'Back-End'].map(nom => (
           <button key={nom} aria-pressed={categorie === nom} onClick={() => setCategorie(nom)}>{nom}</button>
         ))}
       </div>
