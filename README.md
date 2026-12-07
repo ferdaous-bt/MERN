@@ -52,3 +52,14 @@ npm run dev
 Les trois bonus sont intégrés : limites entre -50 et +50, sauvegarde de l’historique et contrôle avec les flèches du clavier.
 
 Le compte rendu se trouve dans [docs/seance5/Compte_rendu_S5.pdf](docs/seance5/Compte_rendu_S5.pdf).
+
+## Séances 6 à 9
+
+| TP | Projet | Compte rendu |
+| --- | --- | --- |
+| 6 | [Panier et Redux](mon-app-state/) | [PDF](docs/seance6/Compte_rendu_S6.pdf) |
+| 7 | [React Router et Axios](mon-portail-router-starter/) | [PDF](docs/seance7/Compte_rendu_S7.pdf) |
+| 8 | [Authentification JWT et Redux](TP8/) | [PDF](docs/seance8/Compte_rendu_S8.pdf) |
+| 9 | [Rédaction et résumé avec Gemini](TP9/) | |
+
+Dans le dossier du TP, lancer `npm install` puis `npm run dev`. Pour les TP 7 à 9, lancer aussi `npm run server` dans un deuxième terminal du même dossier. Tester un seul TP à la fois pour libérer les ports.
