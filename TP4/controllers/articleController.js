@@ -1,6 +1,5 @@
 const Article = require('../models/articleModel');
 
-// GET /api/articles
 const getAllArticles = async (req, res) => {
   try {
     const articles = await Article.find().populate(
@@ -13,10 +12,9 @@ const getAllArticles = async (req, res) => {
   }
 };
 
-// POST /api/articles
 const createArticle = async (req, res) => {
   try {
-    const { title, content } = req.body;
+    const { title, content } = req.body || {};
 
     if (!title || !content) {
       return res.status(400).json({
@@ -41,7 +39,6 @@ const createArticle = async (req, res) => {
   }
 };
 
-// GET /api/articles/:id
 const getArticleById = async (req, res) => {
   try {
     const article = await Article.findById(req.params.id).populate(
@@ -65,7 +62,6 @@ const getArticleById = async (req, res) => {
   }
 };
 
-// GET /api/articles/my-articles
 const getMyArticles = async (req, res) => {
   try {
     const articles = await Article.find({
@@ -78,7 +74,6 @@ const getMyArticles = async (req, res) => {
   }
 };
 
-// PUT /api/articles/:id
 const updateArticle = async (req, res) => {
   try {
     const article = await Article.findById(req.params.id);
@@ -98,8 +93,8 @@ const updateArticle = async (req, res) => {
       });
     }
 
-    article.title = req.body.title || article.title;
-    article.content = req.body.content || article.content;
+    article.title = req.body?.title || article.title;
+    article.content = req.body?.content || article.content;
 
     const updatedArticle = await article.save();
     const populatedArticle = await updatedArticle.populate(
@@ -119,7 +114,6 @@ const updateArticle = async (req, res) => {
   }
 };
 
-// DELETE /api/articles/:id
 const deleteArticle = async (req, res) => {
   try {
     const article = await Article.findById(req.params.id);

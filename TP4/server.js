@@ -4,11 +4,10 @@ const userRoutes = require('./routes/userRoutes.js');
 const dotenv = require('dotenv');
 const connectDB = require('./config/db.js');
 
-// Load environment variables (.env)
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3003;
 
 app.use(express.json());
 
@@ -17,10 +16,9 @@ app.use('/api/users', userRoutes);
 
 (async () => {
   try {
-    // 1. Establish the MongoDB connection
+
     await connectDB(process.env.MONGODB_URI);
 
-    // 2. Start the HTTP server after the database connection
     app.listen(PORT, () => {
       console.log(`MERN server running on http://localhost:${PORT}`);
     });

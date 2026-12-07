@@ -1,7 +1,6 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/userModel');
 
-// Verifie le JWT avant de donner acces a une route privee.
 const protect = async (req, res, next) => {
   let token;
 
@@ -40,7 +39,6 @@ const protect = async (req, res, next) => {
   });
 };
 
-// Autorise seulement un utilisateur ayant le role admin.
 const adminOnly = (req, res, next) => {
   if (req.user && req.user.role === 'admin') {
     return next();

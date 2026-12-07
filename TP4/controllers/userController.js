@@ -8,15 +8,18 @@ const generateToken = (id, role) => {
   });
 };
 
-// POST /api/users/register
 const registerUser = async (req, res) => {
   try {
-    const { name, email, password, age } = req.body;
+    const { name, email, password, age } = req.body || {};
 
-    if (!name || !email || !password) {
+    if (typeof name !== 'string' || !name.trim() || typeof email !== 'string' || !email.trim() || typeof password !== 'string' || !password) {
       return res.status(400).json({
         message: 'Nom, email et mot de passe requis'
       });
+    }
+
+    if (password.length < 6) {
+      return res.status(400).json({ message: 'Le mot de passe doit contenir au moins 6 caractères.' });
     }
 
     const userExists = await User.findOne({ email });
@@ -46,6 +49,10 @@ const registerUser = async (req, res) => {
       token: generateToken(user._id, user.role)
     });
   } catch (err) {
+    if (err.code === 11000) {
+      return res.status(409).json({ message: 'Cet email est déjà utilisé' });
+    }
+
     if (err.name === 'ValidationError') {
       return res.status(400).json({ message: err.message });
     }
@@ -54,12 +61,11 @@ const registerUser = async (req, res) => {
   }
 };
 
-// POST /api/users/login
 const loginUser = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body || {};
 
-    if (!email || !password) {
+    if (typeof email !== 'string' || !email || typeof password !== 'string' || !password) {
       return res.status(400).json({
         message: 'Email et mot de passe requis'
       });
@@ -89,7 +95,6 @@ const loginUser = async (req, res) => {
   }
 };
 
-// GET /api/users/profile
 const getUserProfile = async (req, res) => {
   try {
     return res.status(200).json(req.user);
@@ -98,12 +103,11 @@ const getUserProfile = async (req, res) => {
   }
 };
 
-// PUT /api/users/update-password
 const updatePassword = async (req, res) => {
   try {
-    const { oldPassword, newPassword } = req.body;
+    const { oldPassword, newPassword } = req.body || {};
 
-    if (!oldPassword || !newPassword) {
+    if (typeof oldPassword !== 'string' || typeof newPassword !== 'string' || !oldPassword || !newPassword) {
       return res.status(400).json({
         message: 'Ancien et nouveau mot de passe requis'
       });
@@ -141,7 +145,6 @@ const updatePassword = async (req, res) => {
   }
 };
 
-// GET /api/users
 const getAllUsers = async (req, res) => {
   try {
     const users = await User.find().select('-password');
@@ -151,7 +154,6 @@ const getAllUsers = async (req, res) => {
   }
 };
 
-// PUT /api/users/:id/role
 const updateUserRole = async (req, res) => {
   try {
     const user = await User.findById(req.params.id);
