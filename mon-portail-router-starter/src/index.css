@@ -1,4 +1,3 @@
-/* Styles modernes et légers pour le portail React Router */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -18,7 +17,7 @@ body {
   padding: 0 16px;
 }
 
-/* Liens de navigation avec état actif */
+
 .nav-link {
   color: #bfdbfe;
   text-decoration: none;
@@ -40,7 +39,7 @@ body {
   box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 }
 
-/* Grilles & Cartes */
+
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));

@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom';
 export default function ArticleList() {
   const [articles, setArticles] = useState([]);
 
-
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [categorie, setCategorie] = useState('Tous');

@@ -7,7 +7,6 @@ export default function ArticleDetail() {
   const navigate = useNavigate();
   const [article, setArticle] = useState(null);
 
-
   const [error, setError] = useState('');
   useEffect(() => {
     const controller = new AbortController();

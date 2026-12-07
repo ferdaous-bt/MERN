@@ -4,13 +4,13 @@ import cors from 'cors';
 const app = express();
 const PORT = 5000;
 
-// 1. Autoriser les requetes cross-origin depuis le client React Vite (:5173)
+
 app.use(cors({ origin: ['http://localhost:5173', 'http://127.0.0.1:5173'] }));
 
-// 2. Parser automatiquement le corps JSON des requetes POST
+
 app.use(express.json());
 
-// Base d'articles initiale (simulant la collection MongoDB)
+
 let articles = [
   {
     id: 1,
@@ -42,12 +42,12 @@ let articles = [
   }
 ];
 
-// GET /api/articles : Retourne la liste complete
+
 app.get('/api/articles', (req, res) => {
   res.status(200).json(articles);
 });
 
-// GET /api/articles/:id : Retourne un article par son identifiant
+
 app.get('/api/articles/:id', (req, res) => {
   const id = parseInt(req.params.id, 10);
   const article = articles.find((a) => a.id === id);
@@ -57,7 +57,7 @@ app.get('/api/articles/:id', (req, res) => {
   res.status(200).json(article);
 });
 
-// POST /api/articles : Ajoute un nouvel article
+
 app.post('/api/articles', (req, res) => {
   const { titre, categorie, contenu, auteur } = req.body;
   if (!titre || !contenu) {
@@ -74,7 +74,7 @@ app.post('/api/articles', (req, res) => {
   res.status(201).json(nouvelArticle);
 });
 
-// DELETE /api/articles/:id : Supprime un article
+
 app.delete('/api/articles/:id', (req, res) => {
   const id = parseInt(req.params.id, 10);
   articles = articles.filter((a) => a.id !== id);

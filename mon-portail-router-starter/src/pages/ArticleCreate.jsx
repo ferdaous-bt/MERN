@@ -9,7 +9,6 @@ export default function ArticleCreate() {
   const [contenu, setContenu] = useState('');
   const [erreur, setErreur] = useState('');
 
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!titre.trim() || !contenu.trim()) {
