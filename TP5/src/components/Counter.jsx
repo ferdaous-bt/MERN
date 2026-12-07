@@ -19,7 +19,7 @@ function lireHistorique() {
       ? actions
       : [];
   } catch {
-    // Une sauvegarde JSON incorrecte ne doit pas bloquer l'application.
+
     return [];
   }
 }
@@ -40,17 +40,13 @@ export default function Counter() {
     localStorage.setItem('mon_compteur_valeur', count.toString());
   }, [count]);
 
-  // Bonus 2 : sauvegarder le tableau sous forme de texte JSON.
   useEffect(() => {
     localStorage.setItem('mon_compteur_historique', JSON.stringify(historique));
   }, [historique]);
 
-  // Une seule logique pour les boutons et les touches du clavier.
-  // useCallback permet de la réutiliser dans l'effet du clavier.
   const changerCompteur = useCallback((variation) => {
     const nouveauCompte = count + variation;
 
-    // Bonus 1 : refuser tout dépassement, même avec un pas de 5 ou 10.
     if (nouveauCompte > MAX_COUNT) {
       setAlerte('Seuil maximal de 50 atteint !');
       return;
@@ -68,10 +64,9 @@ export default function Counter() {
     setHistorique((prev) => [...prev, action]);
   }, [count]);
 
-  // Bonus 3 : installer l'écouteur et le retirer avant de le remplacer.
   useEffect(() => {
     const handleKeyDown = (event) => {
-      // Les flèches gardent leur rôle normal dans un champ ou le sélecteur.
+
       const cible = event.target;
       if (
         event.ctrlKey || event.altKey || event.metaKey ||
