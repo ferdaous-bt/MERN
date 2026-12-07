@@ -1,5 +1,3 @@
-/* Style fourni : il n'est pas à modifier pendant la séance. */
-
 * {
   box-sizing: border-box;
 }
@@ -9,7 +7,6 @@ body {
   font-family: system-ui, 'Segoe UI', Arial, sans-serif;
 }
 
-/* Les couleurs du thème clair, puis du thème sombre */
 .app {
   --fond: #f3f5f9;
   --carte: #ffffff;
@@ -118,7 +115,6 @@ button.principal {
   color: #ffffff;
 }
 
-/* Pour les défis : le prix remisé (défi 2) et la notification (défi 3) */
 .remise {
   color: #15803d;
   font-weight: 600;

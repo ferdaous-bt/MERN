@@ -7,7 +7,6 @@ import Cart from './components/Cart';
 export default function App() {
   const { theme } = useTheme();
 
-  // La classe "light" ou "dark" choisit les couleurs définies dans index.css
   return (
     <div className={`app ${theme}`}>
       <Navbar />
