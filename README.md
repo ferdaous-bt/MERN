@@ -1,65 +1,47 @@
-# Projet MERN - TP1, TP2 et TP3
+# Travaux pratiques MERN
 
-Projet réalisé par Ferdaous Ben Taleb dans le cadre du cours MERN Stack.
+Ferdaous Ben Taleb
 
-Le projet contient une API REST Express pour gérer des utilisateurs et des articles. Les données sont enregistrées dans MongoDB avec Mongoose.
+Chaque dossier contient une version indépendante du projet.
 
-## Installation
+| TP | Sujet | Compte rendu |
+| --- | --- | --- |
+| [TP1](TP1/) | JavaScript et API REST avec Express | |
+| [TP2](TP2/) | Routes, contrôleurs et validation | |
+| [TP3](TP3/) | MongoDB et Mongoose | |
+| [TP4](TP4/) | Authentification JWT et routes protégées | |
+| [TP5](TP5/) | Composants React, compteur et chronomètre | [PDF](docs/seance5/Compte_rendu_S5.pdf) |
+| [TP6](TP6/) | Panier avec Redux Toolkit | [PDF](docs/seance6/Compte_rendu_S6.pdf) |
+| [TP7](TP7/) | React Router et Axios | [PDF](docs/seance7/Compte_rendu_S7.pdf) |
+| [TP8](TP8/) | Connexion avec React, Redux et JWT | [PDF](docs/seance8/Compte_rendu_S8.pdf) |
+| [TP9](TP9/) | Rédaction et résumé avec Gemini | |
 
-```bash
-npm install
-```
+## Lancer un TP
 
-Créer un fichier `.env` à la racine du projet :
+Ouvrir le dossier choisi dans un terminal et lancer `npm ci`.
+
+- TP1 à TP6 — Lancer `npm run dev`. Pour les exercices JavaScript du TP1, utiliser `node exercices_js.js`.
+- TP7 à TP9 — Lancer `npm run server` puis `npm run dev` dans un deuxième terminal du même dossier. Arrêter le TP précédent pour libérer les ports.
+
+## Configuration locale
+
+Pour le TP3 et le TP4, démarrer MongoDB et créer un fichier `.env` dans chaque dossier.
+
+### TP3
 
 ```env
-PORT=3000
-MONGODB_URI=mongodb://127.0.0.1:27017/blogDB
+PORT=3002
+MONGODB_URI=mongodb://127.0.0.1:27017/mern_tp3
 ```
 
-## Lancement
+### TP4
 
-```bash
-npm run dev
+```env
+PORT=3003
+MONGODB_URI=mongodb://127.0.0.1:27017/mern_tp4
+JWT_SECRET=remplacer_par_une_valeur_secrete
 ```
 
-Le serveur est disponible sur `http://localhost:3000`.
+### TP9
 
-## Routes principales
-
-- `GET /api/users`
-- `GET /api/users/:id`
-- `POST /api/users`
-- `DELETE /api/users/:id`
-- `GET /api/articles`
-- `GET /api/articles/:id`
-- `POST /api/articles`
-- `PUT /api/articles/:id`
-- `DELETE /api/articles/:id`
-
-Le projet vérifie aussi les emails dupliqués, les identifiants MongoDB incorrects et la suppression d'un auteur qui possède déjà un article.
-
-## Séance 5 — Interface React
-
-Le dossier `client/` intègre le compteur de la séance 5 : pas d’incrémentation, historique des actions, sauvegarde dans le navigateur et chronomètre avec pause et nettoyage du timer.
-
-```bash
-cd client
-npm install
-npm run dev
-```
-
-Les trois bonus sont intégrés : limites entre -50 et +50, sauvegarde de l’historique et contrôle avec les flèches du clavier.
-
-Le compte rendu se trouve dans [docs/seance5/Compte_rendu_S5.pdf](docs/seance5/Compte_rendu_S5.pdf).
-
-## Séances 6 à 9
-
-| TP | Projet | Compte rendu |
-| --- | --- | --- |
-| 6 | [Panier et Redux](mon-app-state/) | [PDF](docs/seance6/Compte_rendu_S6.pdf) |
-| 7 | [React Router et Axios](mon-portail-router-starter/) | [PDF](docs/seance7/Compte_rendu_S7.pdf) |
-| 8 | [Authentification JWT et Redux](TP8/) | [PDF](docs/seance8/Compte_rendu_S8.pdf) |
-| 9 | [Rédaction et résumé avec Gemini](TP9/) | |
-
-Dans le dossier du TP, lancer `npm install` puis `npm run dev`. Pour les TP 7 à 9, lancer aussi `npm run server` dans un deuxième terminal du même dossier. Tester un seul TP à la fois pour libérer les ports.
+Copier `.env.example` dans `.env` et définir une valeur privée pour `JWT_SECRET`. Sans clé Gemini, le TP utilise le mode démo. Sans adresse MongoDB, le serveur conserve les données en mémoire.
